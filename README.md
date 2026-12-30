@@ -101,6 +101,22 @@ On Railway, set `SPRING_PROFILES_ACTIVE=prod` and provide the variables instead 
 | `REFRESH_TOKEN_SECRET`, `REFRESH_TOKEN_LIFE` | Refresh JWT. |
 | `RESEND_API_KEY` | Password-reset email. |
 | `SITE_KEY`, `NONCE_SALT` | Password hash. |
+| `SERVER_MAX_THREADS`, `SERVER_MIN_SPARE_THREADS` | Optional Tomcat thread limits. Defaults to `25` and `2`. |
+| `DB_MAX_POOL_SIZE`, `DB_MIN_IDLE` | Optional Hikari connection-pool limits. Defaults to `5` and `1`. |
+
+The Railway start command in `railway.toml` fixes the JVM heap at 512 MB and
+uses SerialGC for this low-traffic deployment. A 512 MB heap does not mean the
+entire process will use exactly 512 MB; metaspace, threads, code cache, and
+native allocations also contribute to Railway's memory metric.
+
+When moving production to Spring Boot, stop the unused Node service in Railway
+after confirming there are no separate consumers or scheduled jobs. Keep the
+MySQL service and volume running. If Railway offers sleep/scale-to-zero, enable
+it only if the added cold-start delay is acceptable for the portfolio demo.
+
+After each deployment, watch the Spring service's RAM graph, restart count,
+health checks, and request latency. Do not reduce `-Xmx512m` until the service
+has run under normal traffic without OOM kills or excessive garbage collection.
 
 ### 5. Database
 

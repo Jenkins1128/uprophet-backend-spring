@@ -6,7 +6,7 @@ buildCommand = "./mvnw -B -DskipTests package"
 NIXPACKS_JDK_VERSION = "17"
 
 [deploy]
-startCommand = "java -XX:MaxRAMPercentage=75.0 -jar target/uprophet-backend-0.0.1-SNAPSHOT.jar"
+startCommand = "java -Xms128m -Xmx512m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=64m -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError -jar target/uprophet-backend-0.0.1-SNAPSHOT.jar"
 healthcheckPath = "/actuator/health"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
